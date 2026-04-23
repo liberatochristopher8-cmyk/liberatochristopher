@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christopher Liberato</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: none; 
+        }
+
+        html::-webkit-scrollbar {
+            display: none;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -ms-overflow-style: none; 
+        }
+
+        header {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 20px 0;
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            background: rgba(40, 40, 40, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 12px 40px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            gap: 25px;
+        }
+
+        .navbar a {
+            color: #eeeeee;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover { color: #ff3131; }
+
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: auto;
+            min-height: 100vh; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 60px;
+        }
+
+        .triangle {
+            width: 0; height: 0;
+            border-top: 12px solid transparent;
+            border-bottom: 12px solid transparent;
+            border-right: 20px solid #ff3131;
+        }
+
+        .section-header h2 { font-size: 2.5rem; font-weight: 800; }
+        .red { color: #ff3131; }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .hero-text h1 { font-size: 3.5rem; line-height: 1.2; margin-bottom: 10px; }
+        .hero-text .role { color: #ff3131; font-size: 1.8rem; font-weight: 600; margin-bottom: 15px; }
+        .hero-text p { color: #b0b0b0; max-width: 500px; margin-bottom: 30px; font-size: 1.1rem; }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: #ff3131; 
+            color: #fff; 
+            padding: 15px 25px;
+            border: none; 
+            border-radius: 8px; 
+            font-weight: 700; 
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .btn:hover { background: #d62828; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(255, 49, 49, 0.3); }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #ff3131;
+            color: #ff3131;
+        }
+
+        .btn-outline:hover { background: #ff3131; color: #fff; }
+
+        .profile-wrapper {
+            width: 400px; height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,0,0,0.3) 0%, rgba(0,0,0,0) 70%);
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 80px rgba(255, 0, 0, 0.2);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .profile-img { width: 90%; height: 90%; border-radius: 50%; object-fit: cover; border: 2px solid #222; }
+
+        .about-grid { display: flex; align-items: center; gap: 60px; }
+        .about-img-square {
+            width: 380px; height: 380px;
+            border-radius: 40px;
+            object-fit: cover;
+            box-shadow: 0 0 50px rgba(255, 0, 0, 0.2);
+            border: 1px solid #222;
+            transition: 0.5s;
+        }
+        .about-img-square:hover { transform: scale(1.02) rotate(2deg); }
+        .about-content h3 { font-size: 1.8rem; margin-bottom: 15px; color: #ff3131; }
+
+        .partner-content { 
+            display: flex; 
+            align-items: center; 
+            gap: 60px; 
+            flex-direction: row-reverse;
+        }
+        .partner-text { flex: 1; }
+        .partner-quote {
+            font-style: italic;
+            color: #ff3131;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            padding-left: 20px;
+            border-left: 3px solid #ff3131;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .skill-card {
+            background: #111; padding: 30px; border-radius: 15px;
+            text-align: center; border: 1px solid #222; transition: 0.4s;
+        }
+        .skill-card:hover { border-color: #ff3131; transform: translateY(-10px); background: #1a1a1a; }
+        .skill-card i { font-size: 2.5rem; color: #ff3131; margin-bottom: 15px; display: block; }
+        .skill-card p { font-weight: 600; color: #eee; }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        .project-card {
+            background: #111; border-radius: 20px; overflow: hidden;
+            border: 1px solid #222; transition: 0.4s;
+        }
+        .project-card:hover { transform: translateY(-10px); border-color: #ff3131; }
+        .project-info { padding: 30px; }
+        .project-info h3 { color: #ff3131; margin-bottom: 15px; font-size: 1.4rem; text-transform: uppercase; }
+        .project-info p { color: #b0b0b0; font-size: 0.95rem; }
+
+        .contact-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 50px;
+            background: #111; padding: 50px; border-radius: 30px;
+            border: 1px solid #222;
+        }
+        .contact-form { display: flex; flex-direction: column; gap: 15px; }
+        .contact-form input, .contact-form textarea {
+            background: #0a0a0a; border: 1px solid #333; padding: 15px;
+            color: #fff; border-radius: 8px; outline: none; transition: 0.3s;
+        }
+        .contact-form input:focus, .contact-form textarea:focus { border-color: #ff3131; background: #111; }
+
+        .social-links { display: flex; gap: 15px; margin-top: 20px; }
+        .social-links a { color: #ff3131; font-size: 1.5rem; transition: 0.3s; }
+        .social-links a:hover { transform: translateY(-5px); color: #fff; }
+
+        @media (max-width: 900px) {
+            .hero, .about-grid, .contact-grid, .partner-content { flex-direction: column; text-align: center; }
+            .hero { padding-top: 120px; height: auto; }
+            .profile-wrapper, .about-img-square { width: 300px; height: 300px; margin: 0 auto; }
+            .hero-btns { justify-content: center; }
+            .hero-text h1 { font-size: 2.5rem; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .partner-content { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar" data-aos="fade-down" data-aos-duration="1000">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#partner">Partner</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-text" data-aos="fade-right" data-aos-duration="1200">
+            <h1>Hi, I'm <span class="red">Christopher C. Liberato</span></h1>
+            <div class="role">IT Student & Developer</div>
+            <p>Building clean, efficient, and visually engaging digital experiences.</p>
+            
+            <div class="hero-btns">
+                <a href="#contact" class="btn">Contact Me</a>
+                <a href="FinalProjects.pdf" download class="btn btn-outline">
+                    <i class="fas fa-download"></i> Download Here
+                </a>
+            </div>
+        </div>
+        <div class="profile-wrapper" data-aos="zoom-in" data-aos-duration="1500">
+            <img src="mainprofile2.png" alt="Profile" class="profile-img">
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="section-header" data-aos="fade-up"><div class="triangle"></div><h2>About Me</h2></div>
+        <div class="about-grid">
+            <img src="mainprofile2.png" alt="About Me" class="about-img-square" data-aos="fade-right">
+            <div class="about-content" data-aos="fade-left">
+                <h3>Who I Am</h3>
+                <p>I’m an IT student focused on programming and system development. I spend most of my time improving my coding skills, exploring new technologies, and creating projects that combine performance with clean design.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="partner" class="partner">
+        <div class="section-header" data-aos="fade-up"><div class="triangle"></div><h2>Special Someone</h2></div>
+        <div class="partner-content">
+            <div class="profile-wrapper" data-aos="zoom-in" data-aos-duration="1500">
+                <img src="partner.jpg" alt="Partner" class="profile-img"> </div>
+            <div class="partner-text" data-aos="fade-right">
+                <h3>Beyond the Code</h3>
+                <p>In a world I understand through logic, patterns, and lines of code, you arrived like something beyond every system I’ve ever known—unwritten, unpredicted, yet perfectly placed.</p>
+                <div class="partner-quote">
+                    While I spend my days fixing errors and chasing perfection, loving you feels like the only thing that was never meant to be debugged.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="skills">
+        <div class="section-header" data-aos="fade-up"><div class="triangle"></div><h2>My Skills</h2></div>
+        <div class="skills-grid">
+            <div class="skill-card" data-aos="flip-left" data-aos-delay="100">
+                <i class="fas fa-clock"></i>
+                <p>Time Management</p>
+            </div>
+            <div class="skill-card" data-aos="flip-left" data-aos-delay="200">
+                <i class="fas fa-sync-alt"></i>
+                <p>Adaptability & Flexibility</p>
+            </div>
+            <div class="skill-card" data-aos="flip-left" data-aos-delay="300">
+                <i class="fas fa-code"></i>
+                <p>Programming</p>
+            </div>
+            <div class="skill-card" data-aos="flip-left" data-aos-delay="400">
+                <i class="fas fa-brain"></i>
+                <p>Strategic Thinking & Problem Solving</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="projects">
+        <div class="section-header" data-aos="fade-up"><div class="triangle"></div><h2>Featured Projects</h2></div>
+        <div class="projects-grid">
+            <div class="project-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="project-info">
+                    <h3>System Monitor Dashboard</h3>
+                    <p>System monitoring dashboard that displays CPU, memory, and network usage. This project focuses on performance tracking, clean UI design, and efficient data handling to help users understand their system activity.</p>
+                </div>
+            </div>
+            <div class="project-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="project-info">
+                    <h3>Task Automation Tool</h3>
+                    <p>Simplifies repetitive tasks such as file organization, backups, and simple workflows. This project highlights my skills in scripting, problem solving, and improving efficiency through automation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="section-header" data-aos="fade-up"><div class="triangle"></div><h2>Contact Me</h2></div>
+        <div class="contact-grid" data-aos="zoom-in-up">
+            <div>
+                <h3>Get In Touch</h3>
+                <p>Feel free to reach out for collaborations or just to say hi!</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            <form class="contact-form">
+                <input type="text" placeholder="Name" required>
+                <input type="email" placeholder="Email" required>
+                <textarea placeholder="Message" rows="5" required></textarea>
+                <button type="submit" class="btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 40px; color: #666;">
+        &copy; 2026 Christopher C. Liberato. All rights reserved.
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: false,
+            mirror: true
+        });
+
+        document.querySelectorAll('.navbar a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId.startsWith('#')) {
+                    e.preventDefault();
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        const headerHeight = document.querySelector('header').offsetHeight;
+                        const elementPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerHeight;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: "smooth"
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
